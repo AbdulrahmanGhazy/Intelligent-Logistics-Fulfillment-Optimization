@@ -27,3 +27,7 @@ Built the daily sales CSV from validated inputs and independently compared all o
 ## Milestone 2 complete
 
 Prepared and parsed a version 1 scenario from the local CSV files. Verified both route and cross-route forecasts in the example run. Synthetic tests cover observed zeros, missing history, cutoff boundaries, duplicate records, exact rounding, fallback weighting, assignment changes, conflicting assignments and minor-unit bounds. Next milestone starts with C++ domain models and reading the documented input contract.
+
+## Milestone 3 starter
+
+Built the C++20 CLI with GCC and Ninja. Read both the synthetic example and the generated scenario, and checked rejection of an unrelated JSON document. The optimization entry point is ready for implementation. Its placeholder returns no allocation.
