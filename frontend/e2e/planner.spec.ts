@@ -12,7 +12,7 @@ test("generate a scenario, reopen its saved run and export allocations", async (
   await expect(heading).toBeVisible({ timeout: 90000 });
   const title = await heading.innerText();
   const id = title.split("#")[1];
-  await expect(page.getByText("of 1", { exact: true })).toBeVisible();
+  await expect(page.getByText(/^of 1 \(/)).toBeVisible();
   await page.getByRole("button", { name: "Run history" }).click();
   await page.getByRole("button", { name: "Plan #" + id, exact: true }).click();
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
