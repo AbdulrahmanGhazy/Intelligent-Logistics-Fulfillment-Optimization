@@ -9,6 +9,7 @@ int main(int argc, char** argv) {
         std::cerr << "Usage: fleet_engine <solver_input.json>\n";
         return 1;
     }
+
     try {
         auto problem = read_problem(argv[1]);
         std::cerr << "Loaded " << problem.products.size() << " products, "
