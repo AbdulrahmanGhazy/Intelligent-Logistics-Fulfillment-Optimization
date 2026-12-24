@@ -55,7 +55,7 @@ Vite proxies `/api` requests to `http://localhost:5080`.
 
 ### Using a different dataset
 
-Set `FLEET_DATA_DIR` to an absolute folder containing `product_master.csv`, `route_assignments.csv`, `sales_history.csv`, and `van_capacity.csv`. A tiny synthetic dataset is included in `tests/fixtures/fleet` (route `DEMO`, van `V1`, date `2025-02-01`).
+Set `FLEET_DATA_DIR` to an absolute folder containing `product_master.csv`, `route_assignments.csv`, `sales_history.csv`, and `van_capacity.csv`.
 
 ## Run with Docker Compose
 
@@ -83,15 +83,13 @@ backend/                 ASP.NET Core 10 Minimal API + EF Core (SQL Server)
   Middleware/            ProblemDetails exception handling
   Services/              Python/engine runner and CSV exporter
 engine/                  C++20 exact bounded-knapsack solver
-  include/               Problem types and arithmetic helpers
+  include/               Problem types
   src/                   input.cpp, solve.cpp, main.cpp
-  tests/                 Exhaustive 250-case oracle check
 frontend/                React 19 + Vite + Tailwind + Three.js 3D planner
   src/load-planner/      3D cargo scene, packer, route display names, main app
-  e2e/                   Playwright end-to-end test
 scripts/                 Python validation, daily aggregation, forecasting & API bridge
 data/                    Local CSV inputs (raw) and generated outputs (processed)
-tests/                   Python unit tests and synthetic fixtures
+docs/                    Solver input JSON schema specification
 ```
 
 ## How a run works
@@ -103,34 +101,11 @@ tests/                   Python unit tests and synthetic fixtures
 5. The engine checks capacity/demand constraints and returns allocations, margin, utilization, and solver time. EF Core saves the full snapshot to SQL Server.
 6. `GET /api/runs` lists the latest 50 saved runs, `GET /api/runs/{id}` reopens any snapshot in 3D, and `GET /api/runs/{id}/export` downloads the allocation CSV.
 
-## Verify & test
+## Run the solver CLI directly
 
 ```powershell
-# Python pipeline unit tests
-py -3.13 -m unittest discover -s tests
-
-# C++ solver verification (250 randomized exhaustive comparisons)
-py -3.13 engine/tests/check_solver.py engine/build/fleet_engine.exe
-
-# Run the solver CLI directly on a prepared scenario
 py -3.13 -m scripts.prepare_solver_input --route R001 --van VAN015 --date 2025-12-30
 .\engine\build\fleet_engine.exe data/processed/solver_input.json
 ```
 
-### End-to-end browser test (Playwright)
-
-With the app running on `http://127.0.0.1:5080`:
-
-```powershell
-cd frontend
-npx playwright install chromium   # skip if setting FLEET_BROWSER to Chrome
-npx playwright test
-```
-
-Environment overrides:
-- `FLEET_URL` — target app URL (default `http://127.0.0.1:5080`)
-- `FLEET_BROWSER` — path to an existing Chrome/Chromium executable (e.g. `C:\Program Files\Google\Chrome\Application\chrome.exe`)
-
-## Documentation
-
-See [scenario contract](docs/SOLVER_INPUT.md), [architecture decisions](docs/PROJECT_CONTEXT.md), and [verified progress](docs/PROGRESS.md).
+See the [solver input specification](docs/SOLVER_INPUT.md) for the version 1 JSON schema.
