@@ -31,3 +31,16 @@ Prepared and parsed a version 1 scenario from the local CSV files. Verified both
 ## Milestone 3 starter
 
 Built the C++20 CLI with GCC and Ninja. Read both the synthetic example and the generated scenario, and checked rejection of an unrelated JSON document. The optimization entry point is ready for implementation. Its placeholder returns no allocation.
+
+## Full-stack MVP
+
+The engine now uses recursive go/build with sparse memoization and a fast path when profitable demand fits. The ASP.NET Core API runs the forecast and solver, stores completed scenarios and plans in SQL Server, and serves the React dashboard.
+
+Previously verified on Windows:
+
+- The engine passed 250 seeded exhaustive comparisons. Seven Python pipeline tests passed.
+- The API and frontend built. The native application served the dashboard and used its dedicated LocalDB database.
+- A real-data run was saved, listed, reopened by ID and exported with 70 product rows. An ineligible van was rejected.
+- The browser test reported a pass for generating a reduced-capacity plan, opening its saved run and downloading the CSV.
+
+Docker packaging and GitHub Actions configuration are present. Local Docker Desktop returned an engine error. Container startup and hosted CI remain unverified. The README includes a lightweight startup command for the existing build.

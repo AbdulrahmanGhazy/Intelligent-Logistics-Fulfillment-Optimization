@@ -51,7 +51,6 @@ void build(int idx, int rem_v, int rem_item, const Problem& problem,
         }
     }
 }
-
 optional<vector<long long>> solve(const Problem& problem) {
     const auto& products = problem.products;
     const auto n = (int)products.size();

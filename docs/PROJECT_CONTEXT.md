@@ -37,3 +37,6 @@ Treat identifiers as text. Require unique product and van master keys. Accept re
 ## Daily sales contract
 
 Daily sales contain route_id, product_id, date and units_sold. Sum all observations for a key across promotion flags. Preserve observed zero totals and omit unobserved keys. Each daily quantity must fit signed 64-bit storage. Check conservation with an arbitrary-precision grand total before replacing the output.
+## Full-stack MVP
+
+The web application uses a React/TypeScript dashboard, a single ASP.NET Core API, EF Core and SQL Server. Local development uses LocalDB. The Python worker reuses the existing forecasting contract, validates the effective assignment and runs the C++ executable in a per-request temporary directory. Stored results include the exact scenario for later review. Simulations can reduce physical capacities. The engine uses the team's recursive go/build pattern with sparse memoization over hash maps with packed keys for suffix-capped capacity pairs. Capacity and demand are checked before optimal results are published. Local Docker Compose and an automated CI workflow cover packaging.

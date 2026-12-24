@@ -22,5 +22,5 @@ struct Problem {
 
 Problem read_problem(const std::filesystem::path& path);
 
-// Return one quantity per product in input order; nullopt means unfinished.
+// Return one quantity per product in input order; nullopt means the search budget was reached.
 optional<vector<long long>> solve(const Problem& problem);

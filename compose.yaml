@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${FLEET_DB_PASSWORD:?Set a strong FLEET_DB_PASSWORD}
+    volumes:
+      - fleet-sql:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' -b"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:5080:8080"
+    environment:
+      ConnectionStrings__Fleet: "Server=db;Database=FleetLoadingPlanner;User Id=sa;Password=${FLEET_DB_PASSWORD};Encrypt=true;TrustServerCertificate=true"
+    volumes:
+      - ${FLEET_DATA_DIR:-./data/raw}:/app/data/raw:ro
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  fleet-sql:
