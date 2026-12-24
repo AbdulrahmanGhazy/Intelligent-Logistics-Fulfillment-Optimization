@@ -1,4 +1,0 @@
-date,route_id,product_id,units_sold,promo_flag
-2025-01-31,DEMO,A,1,0
-2025-01-31,DEMO,A,1,1
-2025-01-31,DEMO,B,3,0
