@@ -121,7 +121,10 @@ public sealed class PlannerService(
 
         if (exitCode != 0)
         {
-            throw new IOException("Planner failed. Check the dataset and engine installation.");
+            var details = string.IsNullOrWhiteSpace(errorOutput)
+                ? "No error details were reported."
+                : errorOutput.Trim();
+            throw new IOException($"Planner failed with exit code {exitCode}. {details}");
         }
 
         return JsonSerializer.Deserialize<JsonElement>(standardOutput);

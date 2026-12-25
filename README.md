@@ -1,4 +1,4 @@
-# Intelligent Logistics & Fulfillment Optimization
+# OptiLogix
 
 Choose a delivery route, assigned van, and forecast date to generate an optimal loading plan and inspect it inside a 3D cargo bay. The dashboard supports lower-capacity simulations, saved runs, per-product demand evidence, category breakdowns, and CSV export. Every saved run stores its original forecast, capacity limits, and allocated quantities.
 

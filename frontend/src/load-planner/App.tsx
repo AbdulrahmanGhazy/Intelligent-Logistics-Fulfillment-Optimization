@@ -247,7 +247,7 @@ export default function App() {
     <div className="min-h-screen bg-[#F4F5F7] p-3 font-[Inter,sans-serif] tabular-nums text-gray-900">
       <header className={`${card} flex flex-wrap items-center gap-2`}>
         <b className="mr-3 text-xl">
-          Fleet<span className="text-orange-600">Planner</span>
+          Opti<span className="text-orange-600">Logix</span>
         </b>
         {(
           [

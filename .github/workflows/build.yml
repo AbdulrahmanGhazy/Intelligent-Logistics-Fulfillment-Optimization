@@ -1,4 +1,4 @@
-name: Fleet planner
+name: OptiLogix
 on: [push, pull_request]
 jobs:
   build:
